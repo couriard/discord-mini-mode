@@ -4,6 +4,11 @@
  * so the user doesn't need to manually refresh.
  */
 
+// Accept keepalive ports from content scripts.
+// When the extension reloads the port disconnects, letting the content script
+// set _destroyed=true and tear down its observers before any callbacks fire.
+chrome.runtime.onConnect.addListener(() => {});
+
 // Inject into existing Discord tabs when extension installs or updates
 chrome.runtime.onInstalled.addListener(injectIntoDiscordTabs);
 chrome.runtime.onStartup.addListener(injectIntoDiscordTabs);

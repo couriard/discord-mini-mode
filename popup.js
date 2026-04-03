@@ -1,35 +1,74 @@
-const FEATURES = [
-  { id: 'toggle-sidebars',     key: 'dfm_show_sidebars' },
-  { id: 'toggle-hide-gif',     key: 'dfm_show_gif'      },
-  { id: 'toggle-hide-sticker', key: 'dfm_show_sticker'  },
-  { id: 'toggle-hide-gift',    key: 'dfm_show_gift'     },
-  { id: 'toggle-hide-apps',    key: 'dfm_show_apps'     },
-  { id: 'toggle-hide-emoji',   key: 'dfm_show_emoji'    },
-];
-
 const DEFAULTS = {
-  dfm_show_sidebars: true,
-  dfm_show_gif:      true,
-  dfm_show_sticker:  true,
-  dfm_show_gift:     true,
-  dfm_show_apps:     true,
-  dfm_show_emoji:    true,
+  dfm_dev_mode:          false,
+  dfm_show_sidebars:     false,
+  dfm_show_toolbar:      false,
+  dfm_show_topbar_icons: false,
+  dfm_show_gif:          false,
+  dfm_show_sticker:      false,
+  dfm_show_gift:         false,
+  dfm_show_apps:         false,
+  dfm_show_emoji:        false,
 };
 
-// Load saved state — default to true (visible) if never set
-chrome.storage.local.get(FEATURES.map(f => f.key), (result) => {
-  FEATURES.forEach(({ id, key }) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.checked = key in result ? !!result[key] : DEFAULTS[key];
+const ALL_KEYS = Object.keys(DEFAULTS);
+
+// JS object is source of truth — never read state back from the DOM
+const state = { ...DEFAULTS };
+
+const btnOn   = document.getElementById('dev-mode-on');
+const btnOff  = document.getElementById('dev-mode-off');
+const content = document.querySelector('.content');
+
+function applyDevMode(on) {
+  btnOn.className  = 'radio-btn' + (on  ? ' active-on'  : '');
+  btnOff.className = 'radio-btn' + (!on ? ' active-off' : '');
+  content.classList.toggle('dev-disabled', !on);
+}
+
+function setEyeBtn(btn, value) {
+  btn.setAttribute('aria-pressed', value ? 'true' : 'false');
+}
+
+document.querySelectorAll('.toggle-row').forEach(row => {
+  const key = row.dataset.key;
+  const btn = row.querySelector('.eye-btn');
+  if (!key || !btn) return;
+
+  row.addEventListener('click', () => {
+    if (content.classList.contains('dev-disabled')) return;
+    state[key] = !state[key];
+    setEyeBtn(btn, state[key]);
+    chrome.storage.local.set({ [key]: state[key] }).catch(() => {});
   });
 });
 
-// Each toggle writes to storage — content.js picks it up via onChanged
-FEATURES.forEach(({ id, key }) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('change', () => {
-    chrome.storage.local.set({ [key]: el.checked });
+try {
+  chrome.storage.local.get(ALL_KEYS, (result) => {
+    if (chrome.runtime.lastError) return;
+    ALL_KEYS.forEach(k => { state[k] = result[k] ?? DEFAULTS[k]; });
+
+    applyDevMode(state.dfm_dev_mode);
+
+    document.querySelectorAll('.toggle-row').forEach(row => {
+      const key = row.dataset.key;
+      const btn = row.querySelector('.eye-btn');
+      if (!key || !btn) return;
+      setEyeBtn(btn, state[key]);
+    });
   });
-});
+
+  btnOn.addEventListener('click', () => {
+    state.dfm_dev_mode = true;
+    chrome.storage.local.set({ dfm_dev_mode: true }).catch(() => {});
+    applyDevMode(true);
+  });
+
+  btnOff.addEventListener('click', () => {
+    state.dfm_dev_mode = false;
+    chrome.storage.local.set({ dfm_dev_mode: false }).catch(() => {});
+    applyDevMode(false);
+  });
+
+} catch (e) {
+  console.warn('[DFM] Chrome storage unavailable:', e.message);
+}

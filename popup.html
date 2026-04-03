@@ -2,176 +2,266 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Discord Focus Mode</title>
+  <title>Discord Dev View</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: transparent; }
 
     body {
-      width: 240px;
-      background: #2b2d31;
+      width: 320px;
+      background: #313338;
       color: #dbdee1;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      border-radius: 8px;
     }
 
-    .header {
-      padding: 14px 16px 10px;
-      border-bottom: 1px solid #1e1f22;
-    }
-    .header h1 {
-      font-size: 12px;
-      font-weight: 700;
-      color: #f2f3f5;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
+    /* ── Content ── */
+    .content { padding: 0 8px 8px; }
 
+    /* ── Section label ── */
     .section-label {
-      padding: 10px 16px 4px;
-      font-size: 10px;
+      padding: 16px 8px 6px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #5c6068;
+      letter-spacing: 0.04em;
+      color: #80848e;
     }
 
+    /* ── Toggle row ── */
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 16px;
-    }
-    .toggle-row:hover {
-      background: #313338;
-    }
-
-    .toggle-label { font-size: 13px; color: #dbdee1; }
-    .toggle-sub   { font-size: 11px; color: #6d7176; margin-top: 1px; }
-
-    .switch {
-      position: relative;
-      width: 36px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: #4e5058;
-      border-radius: 20px;
+      padding: 10px 8px;
+      border-radius: 4px;
       cursor: pointer;
-      transition: background 0.2s;
+      user-select: none;
+      transition: background 0.1s ease;
     }
-    .slider:before {
-      content: '';
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      left: 3px;
-      top: 3px;
-      background: #fff;
+    .toggle-row:hover  { background: rgba(255,255,255,.06); }
+    .toggle-row:active { background: rgba(255,255,255,.09); }
+
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #dbdee1;
+      line-height: 1;
+    }
+
+    /* ── Eye icon button ── */
+    .eye-btn {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      transition: transform 0.2s;
-    }
-    input:checked + .slider { background: #5865f2; }
-    input:checked + .slider:before { transform: translateX(16px); }
-
-    .divider {
       border: none;
-      border-top: 1px solid #1e1f22;
-      margin: 4px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #ed4245;
+      color: #fff;
+      pointer-events: none; /* row handles the click */
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .eye-btn[aria-pressed="true"]  { background: #23a55a; }
+
+    /* Show eye-slash by default (hidden), eye when visible */
+    .eye-btn .ico-eye       { display: none; }
+    .eye-btn .ico-eye-slash { display: block; }
+    .eye-btn[aria-pressed="true"] .ico-eye       { display: block; }
+    .eye-btn[aria-pressed="true"] .ico-eye-slash { display: none; }
+
+    /* ── Dev Mode segmented control ── */
+    .dev-mode-section { padding: 12px 8px 14px; }
+    .dev-mode-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #80848e;
+      margin-bottom: 8px;
+    }
+    .radio-group {
+      display: flex;
+      background: #1e1f22;
+      border-radius: 4px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .radio-btn {
+      flex: 1;
+      border: none;
+      border-radius: 3px;
+      padding: 7px 0;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      background: none;
+      color: #80848e;
+      font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .radio-btn:hover { color: #dbdee1; }
+    .radio-btn.active-on  { background: #23a55a; color: #fff; }
+    .radio-btn.active-off { background: #ed4245; color: #fff; }
+
+    /* ── Disabled state when Dev Mode is off ── */
+    .content.dev-disabled .toggle-row,
+    .content.dev-disabled .section-label,
+    .content.dev-disabled .divider {
+      opacity: 0.35;
+      pointer-events: none;
     }
 
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,.06);
+      margin: 6px 8px;
+    }
+
+    /* ── Footer ── */
     .footer {
-      padding: 8px 16px 12px;
-      border-top: 1px solid #1e1f22;
-      font-size: 11px;
-      color: #4e5058;
+      background: #2b2d31;
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 10px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    kbd {
-      background: #1e1f22;
+    .footer-copy { font-size: 11px; color: #fff; line-height: 1.4; }
+    .bmc-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFDD00;
+      color: #000;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
       border-radius: 3px;
-      padding: 1px 5px;
-      font-size: 11px;
-      color: #949ba4;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
+    .bmc-btn:hover  { opacity: 0.88; transform: translateY(-1px); }
+    .bmc-btn:active { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h1>Discord Focus Mode</h1>
-  </div>
 
-  <!-- Layout -->
-  <div class="section-label">Layout</div>
+  <!-- SVG icon symbols — defined once, referenced with <use> -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden">
+    <defs>
+      <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </symbol>
+      <symbol id="ico-eye-slash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+        <line x1="1" y1="1" x2="23" y2="23"/>
+      </symbol>
+    </defs>
+  </svg>
 
-  <div class="toggle-row">
-    <div>
-      <div class="toggle-label">Sidebars</div>
-      <div class="toggle-sub">Expand chat to full width</div>
+  <div class="content">
+
+    <!-- Dev Mode master switch -->
+    <div class="dev-mode-section">
+      <div class="dev-mode-label">Dev Mode</div>
+      <div class="radio-group">
+        <button class="radio-btn" id="dev-mode-off">Off</button>
+        <button class="radio-btn" id="dev-mode-on">On</button>
+      </div>
     </div>
-    <label class="switch">
-      <input type="checkbox" id="toggle-sidebars">
-      <span class="slider"></span>
-    </label>
-  </div>
 
-  <!-- Chat bar -->
-  <hr class="divider">
-  <div class="section-label">Chat Bar</div>
-
-  <div class="toggle-row">
-    <div>
-      <div class="toggle-label">GIF Button</div>
+    <div class="toggle-row" data-key="dfm_show_sidebars">
+      <span class="toggle-label">Server &amp; Channel Lists</span>
+      <button class="eye-btn" aria-pressed="false" aria-label="Toggle Server and Channel Lists">
+        <svg class="ico-eye"       width="16" height="16"><use href="#ico-eye"/></svg>
+        <svg class="ico-eye-slash" width="16" height="16"><use href="#ico-eye-slash"/></svg>
+      </button>
     </div>
-    <label class="switch">
-      <input type="checkbox" id="toggle-hide-gif">
-      <span class="slider"></span>
-    </label>
-  </div>
 
-  <div class="toggle-row">
-    <div>
-      <div class="toggle-label">Sticker Button</div>
+    <div class="toggle-row" data-key="dfm_show_toolbar">
+      <span class="toggle-label">Channel Toolbar</span>
+      <button class="eye-btn" aria-pressed="false" aria-label="Toggle Channel Toolbar">
+        <svg class="ico-eye"       width="16" height="16"><use href="#ico-eye"/></svg>
+        <svg class="ico-eye-slash" width="16" height="16"><use href="#ico-eye-slash"/></svg>
+      </button>
     </div>
-    <label class="switch">
-      <input type="checkbox" id="toggle-hide-sticker">
-      <span class="slider"></span>
-    </label>
-  </div>
 
-  <div class="toggle-row">
-    <div>
-      <div class="toggle-label">Gift Button</div>
+    <div class="toggle-row" data-key="dfm_show_topbar_icons">
+      <span class="toggle-label">Inbox &amp; Help Buttons</span>
+      <button class="eye-btn" aria-pressed="false" aria-label="Toggle Inbox and Help Buttons">
+        <svg class="ico-eye"       width="16" height="16"><use href="#ico-eye"/></svg>
+        <svg class="ico-eye-slash" width="16" height="16"><use href="#ico-eye-slash"/></svg>
+      </button>
     </div>
-    <label class="switch">
-      <input type="checkbox" id="toggle-hide-gift">
-      <span class="slider"></span>
-    </label>
-  </div>
 
-  <div class="toggle-row">
-    <div>
-      <div class="toggle-label">Apps Button</div>
+    <div class="toggle-row" data-key="dfm_show_gif">
+      <span class="toggle-label">GIFs</span>
+      <button class="eye-btn" aria-pressed="false" aria-label="Toggle GIFs">
+        <svg class="ico-eye"       width="16" height="16"><use href="#ico-eye"/></svg>
+        <svg class="ico-eye-slash" width="16" height="16"><use href="#ico-eye-slash"/></svg>
+      </button>
     </div>
-    <label class="switch">
-      <input type="checkbox" id="toggle-hide-apps">
-      <span class="slider"></span>
-    </label>
-  </div>
 
-  <div class="toggle-row">
-    <div>
-      <div class="toggle-label">Emoji Button</div>
+    <div class="toggle-row" data-key="dfm_show_sticker">
+      <span class="toggle-label">Stickers</span>
+      <button class="eye-btn" aria-pressed="false" aria-label="Toggle Stickers">
+        <svg class="ico-eye"       width="16" height="16"><use href="#ico-eye"/></svg>
+        <svg class="ico-eye-slash" width="16" height="16"><use href="#ico-eye-slash"/></svg>
+      </button>
     </div>
-    <label class="switch">
-      <input type="checkbox" id="toggle-hide-emoji">
-      <span class="slider"></span>
-    </label>
+
+    <div class="toggle-row" data-key="dfm_show_gift">
+      <span class="toggle-label">Gifts</span>
+      <button class="eye-btn" aria-pressed="false" aria-label="Toggle Gifts">
+        <svg class="ico-eye"       width="16" height="16"><use href="#ico-eye"/></svg>
+        <svg class="ico-eye-slash" width="16" height="16"><use href="#ico-eye-slash"/></svg>
+      </button>
+    </div>
+
+    <div class="toggle-row" data-key="dfm_show_apps">
+      <span class="toggle-label">Apps</span>
+      <button class="eye-btn" aria-pressed="false" aria-label="Toggle Apps">
+        <svg class="ico-eye"       width="16" height="16"><use href="#ico-eye"/></svg>
+        <svg class="ico-eye-slash" width="16" height="16"><use href="#ico-eye-slash"/></svg>
+      </button>
+    </div>
+
+    <div class="toggle-row" data-key="dfm_show_emoji">
+      <span class="toggle-label">Emoji</span>
+      <button class="eye-btn" aria-pressed="false" aria-label="Toggle Emoji">
+        <svg class="ico-eye"       width="16" height="16"><use href="#ico-eye"/></svg>
+        <svg class="ico-eye-slash" width="16" height="16"><use href="#ico-eye-slash"/></svg>
+      </button>
+    </div>
+
   </div>
 
-
+  <!-- Footer -->
+  <div class="footer">
+    <p class="footer-copy"><strong>Like this tool?</strong><br>Fuel the next update.</p>
+    <a class="bmc-btn" href="https://www.buymeacoffee.com/couriard" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M18 8h1a4 4 0 0 1 0 8h-1" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6 1v3M10 1v3M14 1v3" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Buy Chris a coffee
+    </a>
+  </div>
 
   <script src="popup.js"></script>
 </body>
