@@ -72,3 +72,5 @@ try {
 } catch (e) {
   console.warn('[DFM] Chrome storage unavailable:', e.message);
 }
+
+document.getElementById('close-popup').addEventListener('click', () => window.close());

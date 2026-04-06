@@ -91,17 +91,17 @@
     .radio-group {
       display: flex;
       background: #1e1f22;
-      border-radius: 4px;
-      padding: 3px;
-      gap: 2px;
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
     }
     .radio-btn {
       flex: 1;
       border: none;
-      border-radius: 3px;
-      padding: 7px 0;
+      border-radius: 10px;
+      padding: 6px 0;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       background: none;
       color: #80848e;
@@ -155,6 +155,23 @@
     }
     .bmc-btn:hover  { opacity: 0.88; transform: translateY(-1px); }
     .bmc-btn:active { opacity: 1; transform: none; }
+
+    /* ── Close button ── */
+    .close-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: none;
+      border: none;
+      color: #80848e;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      line-height: 0;
+      transition: color 0.15s ease, background 0.15s ease;
+      z-index: 1;
+    }
+    .close-btn:hover { color: #dbdee1; background: rgba(255,255,255,.06); }
   </style>
 </head>
 <body>
@@ -173,11 +190,15 @@
     </defs>
   </svg>
 
+  <button class="close-btn" id="close-popup" title="Close">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+
   <div class="content">
 
     <!-- Mini Mode master switch -->
     <div class="dev-mode-section">
-      <div class="dev-mode-label">Mini Mode</div>
+      <div class="dev-mode-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-1px;margin-right:4px"><polyline points="7 7 2 12 7 17"/><line x1="10.5" y1="19" x2="13.5" y2="5"/><polyline points="17 7 22 12 17 17"/></svg>Mini Mode</div>
       <div class="radio-group">
         <button class="radio-btn" id="dev-mode-off">Off</button>
         <button class="radio-btn" id="dev-mode-on">On</button>
