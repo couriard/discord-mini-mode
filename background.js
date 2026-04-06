@@ -9,6 +9,9 @@
 // set _destroyed=true and tear down its observers before any callbacks fire.
 chrome.runtime.onConnect.addListener(() => {});
 
+// Show a farewell page when the user uninstalls the extension
+chrome.runtime.setUninstallURL('https://chrome-extensions-dun.vercel.app/');
+
 // Inject into existing Discord tabs when extension installs or updates
 chrome.runtime.onInstalled.addListener((details) => {
   injectIntoDiscordTabs();

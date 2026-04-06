@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord Mini Mode — Uninstalled</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #40434a;
+      color: #dbdee1;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: #2b2d31;
+      border-radius: 12px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: none;
+    }
+
+    .icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      border-radius: 16px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #80848e;
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,.06);
+      margin: 0 0 24px;
+    }
+
+    .cta-text {
+      font-size: 14px;
+      color: #dbdee1;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .issue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #5865f2;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .issue-btn:hover { background: #4752c4; transform: translateY(-1px); }
+    .issue-btn:active { background: #3c45a5; transform: none; }
+
+    .hint {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #4e5058;
+    }
+
+    .hint a {
+      color: #5865f2;
+      text-decoration: none;
+    }
+
+    .hint a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sorry to see you go!</h1>
+    <p class="subtitle">Thanks for trying Discord Mini Mode. I hope it was useful.</p>
+
+    <div class="divider"></div>
+
+    <p class="cta-text">Had a problem or missing a feature?<br>Let me know so I can make it better.</p>
+    <a class="issue-btn" href="https://github.com/thefatcontrollerai/discord-focus-mode/issues" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+      Report an Issue
+    </a>
+
+    <p class="hint">You can always reinstall from the <a href="https://chrome.google.com/webstore" target="_blank" rel="noopener">Chrome Web Store</a>.</p>
+  </div>
+</body>
+</html>
