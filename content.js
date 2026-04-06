@@ -1,7 +1,7 @@
 /**
  * Discord Dev View - content.js
  * CSS injection: rebuilds a <style> tag on every toggle change.
- * DOM injection: dev mode toggle (title bar) + drawer button (full-width channel panel).
+ * DOM injection: mini mode toggle (title bar) + drawer button (full-width channel panel).
  */
 
 const STORAGE_KEYS = [
@@ -124,13 +124,13 @@ function buildCSS(s) {
     }
   `;
 
-  // When dev mode is off, hide only our injected drawer button (not Discord's native UI).
-  // All Discord elements should be fully visible when dev mode is off.
+  // When mini mode is off, hide only our injected drawer button (not Discord's native UI).
+  // All Discord elements should be fully visible when mini mode is off.
   if (!get(s, 'dfm_dev_mode')) {
     css += `#${DRAWER_ID} { display: none !important; }`;
   }
 
-  // Remaining modifications only apply when Dev Mode is on
+  // Remaining modifications only apply when Mini Mode is on
   if (get(s, 'dfm_dev_mode')) {
     // Each toggle explicitly sets display on/off so Discord's own responsive
     // behaviour (which can hide elements at narrow widths) cannot interfere.
@@ -352,7 +352,7 @@ const SVG_CLOSE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" s
   <path d="M18 6L6 18M6 6l12 12"/>
 </svg>`;
 
-const SVG_DEV = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:block">
+const SVG_DEV = `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:block">
   <polyline points="7 7 2 12 7 17"/>
   <line x1="10.5" y1="19" x2="13.5" y2="5"/>
   <polyline points="17 7 22 12 17 17"/>
@@ -439,7 +439,7 @@ function applyTopBarState(el) {
   const knob = el.querySelector('.dfm-toggle-knob');
   if (!knob) return;
   knob.style.background = on ? '#3ba55c' : '#ed4245';
-  knob.style.left       = on ? '22px'   : '2px';
+  knob.style.left       = on ? '16px'   : '2px';
 }
 
 function updateToggleStates() {
@@ -484,15 +484,15 @@ function injectTopBarToggle() {
 
   const track = document.createElement('div');
   track.style.cssText = `
-    position: relative; width: 44px; height: 24px;
-    border-radius: 12px; background: #36383d;
+    position: relative; width: 32px; height: 18px;
+    border-radius: 9px; background: #36383d;
     flex-shrink: 0; pointer-events: none;
   `;
   const knob = document.createElement('div');
   knob.className = 'dfm-toggle-knob';
   knob.innerHTML = SVG_DEV;
   knob.style.cssText = `
-    position: absolute; top: 2px; width: 20px; height: 20px;
+    position: absolute; top: 2px; width: 14px; height: 14px;
     border-radius: 50%; display: flex; align-items: center;
     justify-content: center; color: white; pointer-events: none;
     transition: left 0.2s ease, background 0.2s ease;
@@ -501,7 +501,7 @@ function injectTopBarToggle() {
   wrapper.appendChild(track);
   applyTopBarState(wrapper);
 
-  wrapper.addEventListener('mouseenter', () => showTooltip(wrapper, 'Dev Mode'));
+  wrapper.addEventListener('mouseenter', () => showTooltip(wrapper, 'Mini Mode'));
   wrapper.addEventListener('mouseleave', hideTooltip);
   wrapper.addEventListener('click', () => {
     try {
@@ -509,7 +509,7 @@ function injectTopBarToggle() {
       hideTooltip();
       const newVal = !get(state, 'dfm_dev_mode');
       state.dfm_dev_mode = newVal;  // update immediately — no race on rapid clicks
-      if (!newVal) closeDrawer();   // close drawer when dev mode is deactivated
+      if (!newVal) closeDrawer();   // close drawer when mini mode is deactivated
       applyStyles();
       updateToggleStates();
       safeStorageSet({ dfm_dev_mode: newVal });
@@ -672,7 +672,7 @@ function init() {
       return;
     }
     if (!changed) return;
-    // Close the drawer when dev mode is deactivated via the popup
+    // Close the drawer when mini mode is deactivated via the popup
     try { if ('dfm_dev_mode' in changes && !state.dfm_dev_mode) closeDrawer(); } catch (_) {}
     // DOM operations: errors here are transient — don't permanently brick the listener
     try { applyStyles(); } catch (_) {}
