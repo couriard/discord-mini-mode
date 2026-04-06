@@ -3,7 +3,7 @@
   "name": "Discord Dev View for OpenClaw",
   "description": "Clean up Discord by hiding distractions — toggle sidebars, GIFs, stickers, emojis, gifts, and apps from the toolbar icon.",
   "version": "1.1.0",
-  "permissions": ["storage", "scripting", "tabs"],
+  "permissions": ["storage", "scripting"],
   "content_scripts": [
     {
       "matches": ["*://discord.com/*"],

@@ -105,10 +105,21 @@ function buildCSS(s) {
     [class*="chat_"] {
       transition: flex 0.25s ease, width 0.25s ease !important;
     }
-    /* Nuclear min-width reset — flex items default to min-width:auto
-       (content-sized) which blocks window shrinking. Scoped to #app-mount
-       so Chrome's own UI is unaffected. */
-    #app-mount, #app-mount * {
+    /* Targeted min-width reset — only on the layout containers that block window
+       shrinking.  The old "nuclear" #app-mount * rule broke message hover buttons,
+       chat-bar icons, and other small UI widgets by collapsing them to ~4px. */
+    #app-mount,
+    [class*="appMount_"],
+    [class*="base_"],
+    [class*="content_"],
+    [class*="page_"],
+    [class*="chat_"],
+    [class*="chatContent_"],
+    [class*="sidebar_"],
+    [class*="sidebarList"],
+    [class*="guilds_"],
+    [class*="panels_"],
+    [class*="container_"] > [class*="base_"] {
       min-width: 0 !important;
     }
   `;
@@ -199,6 +210,9 @@ function buildCSS(s) {
     if (!get(s, 'dfm_show_emoji')) {
       css += `[aria-label="Add Emoji"], [class*="buttons_"] > *:has([aria-label="Add Emoji"]) { display: none !important; }`;
     }
+
+    // Hide the "More Active Threads" hover popout on channels
+    css += `[class*="popover_"][class*="popout_"] { display: none !important; }`;
   }
 
   // ── Drawer overlay (full-width channel panel) ────────────────────
@@ -495,6 +509,7 @@ function injectTopBarToggle() {
       hideTooltip();
       const newVal = !get(state, 'dfm_dev_mode');
       state.dfm_dev_mode = newVal;  // update immediately — no race on rapid clicks
+      if (!newVal) closeDrawer();   // close drawer when dev mode is deactivated
       applyStyles();
       updateToggleStates();
       safeStorageSet({ dfm_dev_mode: newVal });
@@ -508,6 +523,12 @@ function injectTopBarToggle() {
 // Injected as a sibling AFTER the toolbar so it survives toolbar hide.
 
 function _onEsc(e) { if (e.key === 'Escape') closeDrawer(); }
+
+function _onSidebarClick(e) {
+  // Close the drawer when the user clicks the already-active channel
+  const link = e.target.closest('a[aria-current="page"]');
+  if (link && document.body.hasAttribute('data-dfm-drawer')) closeDrawer();
+}
 
 function _drawerTop() {
   // Anchor the drawer below the Discord title bar by measuring the bar's bottom.
@@ -523,7 +544,7 @@ function openDrawer() {
   const btn = document.getElementById(DRAWER_ID);
   if (btn) { btn.style.color = DS.interactiveActive; btn.style.background = DS.bgModifierSelected; }
   document.addEventListener('keydown', _onEsc);
-
+  document.addEventListener('click', _onSidebarClick, true);
 }
 
 function closeDrawer() {
@@ -540,7 +561,7 @@ function closeDrawer() {
   const btn = document.getElementById(DRAWER_ID);
   if (btn) { btn.style.color = DS.interactiveNormal; btn.style.background = 'none'; }
   document.removeEventListener('keydown', _onEsc);
-  // Restore any elements we force-hid
+  document.removeEventListener('click', _onSidebarClick, true);
 }
 
 function injectDrawerBtn() {
@@ -651,6 +672,8 @@ function init() {
       return;
     }
     if (!changed) return;
+    // Close the drawer when dev mode is deactivated via the popup
+    try { if ('dfm_dev_mode' in changes && !state.dfm_dev_mode) closeDrawer(); } catch (_) {}
     // DOM operations: errors here are transient — don't permanently brick the listener
     try { applyStyles(); } catch (_) {}
     try { if ('dfm_dev_mode' in changes) updateToggleStates(); } catch (_) {}
