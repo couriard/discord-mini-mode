@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord Mini Mode — What's New</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #40434a;
+      color: #dbdee1;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: #2b2d31;
+      border-radius: 12px;
+      padding: 48px 40px;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: none;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .header-cta {
+      margin-left: auto;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .header-cta-text {
+      font-size: 11px;
+      color: #80848e;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .header-cta-text strong {
+      color: #dbdee1;
+    }
+
+    .header-bmc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFDD00;
+      color: #000;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .header-bmc:hover { opacity: 0.88; transform: translateY(-1px); }
+    .header-bmc:active { opacity: 1; transform: none; }
+
+    .header img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .version {
+      font-size: 13px;
+      color: #80848e;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(88, 101, 242, .15);
+      color: #5865f2;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    h2 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #80848e;
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+
+    h2:first-of-type { margin-top: 0; }
+
+    ul {
+      list-style: none;
+      margin-bottom: 8px;
+    }
+
+    li {
+      position: relative;
+      padding: 8px 0 8px 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #dbdee1;
+    }
+
+    li + li {
+      border-top: 1px solid rgba(255,255,255,.04);
+    }
+
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5865f2;
+    }
+
+    li strong {
+      color: #fff;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,.06);
+      margin: 24px 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <img src="icon128.png" alt="Discord Mini Mode">
+      <h1>What's New</h1>
+      <div class="header-cta">
+        <p class="header-cta-text"><strong>Like this tool?</strong><br>Fuel future updates...</p>
+        <a class="header-bmc" href="https://www.buymeacoffee.com/couriard" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18 8h1a4 4 0 0 1 0 8h-1" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="6" y1="1" x2="6" y2="4" stroke="#000" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="1" x2="10" y2="4" stroke="#000" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="1" x2="14" y2="4" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>
+          Buy Chris a Coffee
+        </a>
+      </div>
+    </div>
+    <p class="version">Version 1.1.0 <span class="badge">Latest</span></p>
+
+    <h2>New Features</h2>
+    <ul>
+      <li><strong>Mini Mode</strong> — Renamed from "Dev Mode" for clarity. Toggle it from the title bar or the popup to strip Discord down to just the essentials.</li>
+      <li><strong>Channel drawer</strong> — Tap the hamburger icon to slide out a full-width channel browser. Closes automatically when you switch channels, press Escape, or turn off Mini Mode.</li>
+      <li><strong>Per-feature controls</strong> — Show or hide sidebars, toolbar, top bar icons, GIF picker, sticker picker, gift button, apps button, and emoji button independently.</li>
+      <li><strong>Close button</strong> in the popup for quick dismissal.</li>
+      <li><strong>Privacy policy</strong> included — no data is collected, all settings stored locally.</li>
+    </ul>
+
+    <h2>Reliability</h2>
+    <ul>
+      <li><strong>Fixed extension bricking</strong> — Toggling on and off multiple times no longer permanently disables the extension. Now correctly handles Chrome's MV3 service worker sleep cycle.</li>
+      <li><strong>Chat bar cleanup</strong> — Hidden buttons no longer leave phantom gaps in the message bar.</li>
+      <li><strong>Smaller toggle</strong> — The title bar switch is more compact and less intrusive.</li>
+    </ul>
+
+    <h2>Under the Hood</h2>
+    <ul>
+      <li>Removed <strong>tabs</strong> permission — the extension now uses fewer permissions.</li>
+      <li>Removed external Google Fonts dependency — faster popup load, no network requests.</li>
+      <li>Targeted CSS min-width reset replaces the old nuclear rule that broke hover buttons.</li>
+    </ul>
+  </div>
+</body>
+</html>

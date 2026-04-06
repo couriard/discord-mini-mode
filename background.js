@@ -10,7 +10,15 @@
 chrome.runtime.onConnect.addListener(() => {});
 
 // Inject into existing Discord tabs when extension installs or updates
-chrome.runtime.onInstalled.addListener(injectIntoDiscordTabs);
+chrome.runtime.onInstalled.addListener((details) => {
+  injectIntoDiscordTabs();
+
+  if (details.reason === 'install') {
+    chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
+  } else if (details.reason === 'update') {
+    chrome.tabs.create({ url: chrome.runtime.getURL('changelog.html') });
+  }
+});
 chrome.runtime.onStartup.addListener(injectIntoDiscordTabs);
 
 function injectIntoDiscordTabs() {

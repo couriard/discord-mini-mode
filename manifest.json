@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Discord Dev View for OpenClaw",
-  "description": "Clean up Discord by hiding distractions — toggle sidebars, GIFs, stickers, emojis, gifts, and apps from the toolbar icon.",
+  "name": "Discord Mini Mode",
+  "description": "Toggle Mini Mode to strip Discord down to just the chat — hide sidebars, toolbars, GIFs, stickers, and more.",
   "version": "1.1.0",
   "permissions": ["storage", "scripting"],
   "content_scripts": [
@@ -13,10 +13,11 @@
     }
   ],
   "action": {
-    "default_title": "Discord Dev View for OpenClaw",
+    "default_title": "Discord Mini Mode",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icon16.png",
+      "32": "icon32.png",
       "48": "icon48.png",
       "128": "icon128.png"
     }
@@ -26,6 +27,7 @@
   },
   "icons": {
     "16": "icon16.png",
+    "32": "icon32.png",
     "48": "icon48.png",
     "128": "icon128.png"
   }
