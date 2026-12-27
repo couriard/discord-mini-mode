@@ -46,4 +46,6 @@ If something stops hiding, please [open an issue](https://github.com/couriard/di
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). This is an independent project and isn't connected to Discord.
+[PolyForm Noncommercial 1.0.0](LICENSE). You can use, change and share this for free, but you can't sell it or use it to make money. Want to use it commercially? Get in touch through GitHub.
+
+This is an independent project and isn't connected to Discord.
